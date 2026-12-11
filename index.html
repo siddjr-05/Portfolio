@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siddharth P P — Portfolio &amp; Resume</title>
+  <meta name="description" content="Personal portfolio of Siddharth P P — 3rd Year B.Tech CSBS student at Thiagarajar College of Engineering (TCE), Madurai. Software Aspirant & Entrepreneur." />
+
+  <!-- Google Fonts: Outfit, Inter, Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['Fira Code', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            canvas: '#F4F6FA',
+          },
+          boxShadow: {
+            glass: '0 12px 36px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --canvas-bg: #F4F6FA;
+    }
+
+    body {
+      background-color: var(--canvas-bg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Architectural grid + ambient radial mesh */
+    .architectural-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #F4F6FA;
+      background-image:
+        radial-gradient(at 8% 12%, rgba(79, 70, 229, 0.11) 0px, transparent 48%),
+        radial-gradient(at 92% 10%, rgba(2, 132, 199, 0.11) 0px, transparent 44%),
+        radial-gradient(at 80% 88%, rgba(13, 148, 136, 0.10) 0px, transparent 50%),
+        radial-gradient(at 15% 85%, rgba(49, 46, 129, 0.08) 0px, transparent 45%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.038) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.038) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Frosted glassmorphic card */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 14px 40px -10px rgba(15, 23, 42, 0.08),
+        0 2px 10px -2px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-subcard {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .glass-subcard:hover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(79, 70, 229, 0.28);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -8px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Animated multi-stop gradient header banner */
+    .animated-banner {
+      background: linear-gradient(125deg, #312E81, #4F46E5, #0284C7, #0D9488, #4F46E5);
+      background-size: 280% 280%;
+      animation: gradientFlow 12s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Decorative geometric rings */
+    .geo-ring-slow {
+      animation: spinSlow 28s linear infinite;
+    }
+
+    .geo-ring-reverse {
+      animation: spinReverse 22s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Tab panel entrance */
+    .tab-panel {
+      animation: panelFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Animated proficiency bars */
+    .skill-bar-fill {
+      width: 0%;
+      transition: width 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom scrollbar for subtle elegance */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.65);
+    }
+
+    /* Dedicated Print / Export PDF Rules */
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0F172A !important;
+        font-size: 9.5pt !important;
+        line-height: 1.4 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .architectural-canvas,
+      .no-print,
+      #tab-bar-nav,
+      #panel-contact,
+      #toast-container,
+      #project-filters,
+      .copy-btn,
+      #camera-upload-btn {
+        display: none !important;
+      }
+
+      #main-layout {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #identity-rail {
+        position: static !important;
+        width: 100% !important;
+        margin-bottom: 14px !important;
+      }
+
+      #workspace-area {
+        width: 100% !important;
+      }
+
+      .glass-panel,
+      .glass-subcard {
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+
+      .animated-banner {
+        animation: none !important;
+        background: linear-gradient(125deg, #312E81, #4F46E5, #0284C7, #0D9488) !important;
+        height: 76px !important;
+      }
+
+      /* Reveal all content panels cleanly in print */
+      #panel-overview,
+      #panel-projects,
+      #panel-skills {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        margin-bottom: 14px !important;
+      }
+
+      .project-card {
+        display: flex !important;
+        break-inside: avoid;
+      }
+
+      .print-section-header {
+        display: flex !important;
+      }
+
+      .skill-bar-fill {
+        width: var(--target-width) !important;
+        transition: none !important;
+      }
+
+      section, article, .print-avoid-break {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900 selection:bg-indigo-600 selection:text-white">
+  <!-- Soft Architectural Grid & Ambient Radial Mesh -->
+  <div class="architectural-canvas" aria-hidden="true"></div>
+
+  <!-- Main Split-Screen Container -->
+  <main id="main-layout" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+
+      <!-- =========================================================
+           LEFT STICKY IDENTITY RAIL (4 Columns on Desktop)
+           ========================================================= -->
+      <aside id="identity-rail" class="lg:col-span-4 lg:sticky lg:top-8" aria-label="Profile identity and contact card">
+        <div class="glass-panel overflow-hidden rounded-3xl">
+
+          <!-- Animated Multi-Stop Gradient Banner -->
+          <div class="animated-banner relative h-32 w-full overflow-hidden px-5 pt-4">
+            <!-- Decorative Geometric Rings -->
+            <div class="geo-ring-slow pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border border-white/20" aria-hidden="true">
+              <div class="m-4 h-32 w-32 rounded-full border border-dashed border-white/25"></div>
+            </div>
+            <div class="geo-ring-reverse pointer-events-none absolute -left-8 -bottom-14 h-32 w-32 rounded-full border border-teal-200/25" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute left-1/2 top-4 h-16 w-16 -translate-x-1/2 rounded-full border border-white/15" aria-hidden="true"></div>
+
+            <!-- Floating Status Badge -->
+            <div class="relative z-10 flex justify-end">
+              <span class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-md shadow-sm">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-85"></span>
+                  <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                </span>
+                Open to Roles
+              </span>
+            </div>
+          </div>
+
+          <!-- Profile Portrait & Identity Info -->
+          <div class="px-6 pb-6">
+            <!-- Framed Portrait with Fallback & Live Local Photo Preview -->
+            <div class="relative -mt-14 mb-4 inline-block">
+              <div class="h-28 w-28 overflow-hidden rounded-2xl border-4 border-white bg-gradient-to-br from-indigo-900 via-indigo-600 to-teal-600 shadow-lg">
+                <img
+                  id="profile-photo"
+                  src="IMG-20260907-WA0153.jpg"
+                  alt="Siddharth P P"
+                  class="h-full w-full object-cover"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 160 160%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23312E81%22/%3E%3Cstop offset=%2255%25%22 stop-color=%22%234F46E5%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%230D9488%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22160%22 height=%22160%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2280%22 cy=%2280%22 r=%2258%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.18)%22 stroke-width=%221.5%22 stroke-dasharray=%225 5%22/%3E%3Ctext x=%2250%25%22 y=%2253%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23FFFFFF%22 font-family=%22Outfit,Inter,sans-serif%22 font-size=%2252%22 font-weight=%22700%22 letter-spacing=%222%22%3ESP%3C/text%3E%3C/svg%3E';"
+                />
+              </div>
+              <input id="photo-file-input" type="file" accept="image/*" class="hidden" aria-label="Upload local profile photo for preview" />
+              <button
+                id="camera-upload-btn"
+                type="button"
+                title="Preview local photo"
+                aria-label="Preview local photo"
+                class="absolute -bottom-1.5 -right-1.5 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-indigo-600 shadow-md transition hover:scale-105 hover:bg-indigo-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <i data-lucide="camera" class="h-4 w-4"></i>
+              </button>
+            </div>
+
+            <!-- Name & Tagline -->
+            <div>
+              <h1 class="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.65rem]">
+                Siddharth P P
+              </h1>
+              <p class="mt-1 text-sm font-medium text-indigo-600">
+                Student &bull; Software Aspirant &bull; Entrepreneur
+              </p>
+            </div>
+
+            <!-- Compact Key-Value Details List -->
+            <dl class="mt-5 space-y-2.5 border-t border-slate-200/80 pt-5 text-sm">
+              <div class="flex items-start justify-between gap-3">
+                <dt class="flex items-center gap-2 text-slate-500 shrink-0">
+                  <i data-lucide="graduation-cap" class="h-4 w-4 text-indigo-500"></i>
+                  <span>Degree</span>
+                </dt>
+                <dd class="text-right font-medium text-slate-800">
+                  3rd Year B.Tech CSBS
+                </dd>
+              </div>
+
+              <div class="flex items-start justify-between gap-3">
+                <dt class="flex items-center gap-2 text-slate-500 shrink-0">
+                  <i data-lucide="building-2" class="h-4 w-4 text-sky-600"></i>
+                  <span>College</span>
+                </dt>
+                <dd class="text-right font-medium text-slate-800">
+                  Thiagarajar College of Engineering (TCE)
+                </dd>
+              </div>
+
+              <div class="flex items-center justify-between gap-3">
+                <dt class="flex items-center gap-2 text-slate-500 shrink-0">
+                  <i data-lucide="hash" class="h-4 w-4 text-teal-600"></i>
+                  <span>Reg. No</span>
+                </dt>
+                <dd class="font-mono text-xs font-medium text-slate-700 bg-slate-100/90 border border-slate-200/80 px-2 py-0.5 rounded-md">
+                  2403917724421033
+                </dd>
+              </div>
+
+              <div class="flex items-center justify-between gap-3">
+                <dt class="flex items-center gap-2 text-slate-500 shrink-0">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-rose-500"></i>
+                  <span>Location</span>
+                </dt>
+                <dd class="text-right font-medium text-slate-800">
+                  Madurai, Tamil Nadu, India
+                </dd>
+              </div>
+
+              <!-- Email with one-click Copy -->
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-200/75 bg-slate-50/80 px-3 py-2">
+                <div class="min-w-0 flex items-center gap-2">
+                  <i data-lucide="mail" class="h-4 w-4 shrink-0 text-indigo-500"></i>
+                  <a href="mailto:siddharth.pp05@gmail.com" class="truncate font-mono text-xs font-medium text-slate-700 hover:text-indigo-600">
+                    siddharth.pp05@gmail.com
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  data-copy="siddharth.pp05@gmail.com"
+                  data-label="Email"
+                  aria-label="Copy email address"
+                  title="Copy email"
+                  class="copy-btn inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-indigo-300 hover:text-indigo-600"
+                >
+                  <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                </button>
+              </div>
+
+              <!-- Phone with one-click Copy -->
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-200/75 bg-slate-50/80 px-3 py-2">
+                <div class="min-w-0 flex items-center gap-2">
+                  <i data-lucide="phone" class="h-4 w-4 shrink-0 text-teal-600"></i>
+                  <a href="tel:+919790557790" class="truncate font-mono text-xs font-medium text-slate-700 hover:text-teal-700">
+                    +91-9790557790
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  data-copy="+91-9790557790"
+                  data-label="Phone number"
+                  aria-label="Copy phone number"
+                  title="Copy phone number"
+                  class="copy-btn inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-teal-300 hover:text-teal-700"
+                >
+                  <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                </button>
+              </div>
+            </dl>
+
+            <!-- Action Buttons: LinkedIn, GitHub, Print / Export Resume PDF -->
+            <div class="no-print mt-5 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <a
+                  href="https://www.linkedin.com/in/siddharth-p-p-0a2405350"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-sky-300 hover:bg-sky-50/70 hover:text-sky-700"
+                >
+                  <i data-lucide="linkedin" class="h-4 w-4 text-sky-600"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://github.com/siddjr-05"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-slate-100/80 hover:text-slate-900"
+                >
+                  <i data-lucide="github" class="h-4 w-4 text-slate-800"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+
+              <button
+                id="print-resume-btn"
+                type="button"
+                onclick="window.print()"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-900 via-indigo-600 to-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition hover:brightness-110 active:scale-[0.99]"
+              >
+                <i data-lucide="printer" class="h-4 w-4"></i>
+                <span>Print / Export Resume PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- =========================================================
+           RIGHT INTERACTIVE WORKSPACE (8 Columns on Desktop)
+           ========================================================= -->
+      <section id="workspace-area" class="lg:col-span-8 space-y-6" aria-label="Portfolio workspace">
+
+        <!-- Horizontal Tab Navigation Bar -->
+        <nav id="tab-bar-nav" class="glass-panel rounded-2xl p-2" aria-label="Portfolio sections">
+          <div role="tablist" class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+            <button
+              type="button"
+              role="tab"
+              id="tab-overview"
+              aria-selected="true"
+              aria-controls="panel-overview"
+              data-tab="overview"
+              class="workspace-tab inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none"
+            >
+              <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
+              <span>Overview</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-projects"
+              aria-selected="false"
+              aria-controls="panel-projects"
+              data-tab="projects"
+              class="workspace-tab inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none"
+            >
+              <i data-lucide="folder-git-2" class="h-4 w-4"></i>
+              <span>Projects</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-skills"
+              aria-selected="false"
+              aria-controls="panel-skills"
+              data-tab="skills"
+              class="workspace-tab inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none"
+            >
+              <i data-lucide="award" class="h-4 w-4"></i>
+              <span>Skills &amp; Certs</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-contact"
+              aria-selected="false"
+              aria-controls="panel-contact"
+              data-tab="contact"
+              class="workspace-tab inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none"
+            >
+              <i data-lucide="send" class="h-4 w-4"></i>
+              <span>Message Me</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- =======================================================
+             TAB 1: OVERVIEW
+             ======================================================= -->
+        <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" class="tab-panel space-y-6">
+          <!-- Executive Bio Card -->
+          <article class="glass-panel rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50/90 px-3 py-1 font-mono text-xs font-medium text-indigo-700">
+                <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+                EXECUTIVE OVERVIEW
+              </span>
+              <span class="font-mono text-xs text-slate-400">2024 &ndash; 2028 Cohort</span>
+            </div>
+
+            <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Bridging Software Engineering &amp; Business Strategy
+            </h2>
+
+            <p class="mt-3 text-base leading-relaxed text-slate-600">
+              I am a 3rd-year <strong class="font-semibold text-slate-800">B.Tech Computer Science and Business Systems (CSBS)</strong> undergraduate at
+              <strong class="font-semibold text-slate-800">Thiagarajar College of Engineering (TCE), Madurai</strong>.
+              Driven by curiosity and an entrepreneurial mindset, I build full-stack web experiences, predictive Python analytics workflows, and disciplined algorithmic foundations in Java and DSA.
+            </p>
+            <p class="mt-3 text-base leading-relaxed text-slate-600">
+              Beyond coursework, I serve as an <strong class="font-semibold text-slate-800">Office Bearer</strong> of the Computer Science and Business Systems Association (<strong class="font-semibold text-slate-800">CSBSA</strong>), helping coordinate peer technical initiatives while sharpening problem-solving consistency across SkillRack and HackerRank.
+            </p>
+
+            <!-- 4-Card Highlight Strip -->
+            <div class="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+              <div class="glass-subcard rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <i data-lucide="trophy" class="h-4 w-4"></i>
+                  </span>
+                  <span class="font-mono text-[11px] font-medium text-indigo-600">CODING</span>
+                </div>
+                <p class="mt-3 font-display text-lg font-bold text-slate-900">5,000+</p>
+                <p class="text-xs font-medium text-slate-500">SkillRack Points</p>
+              </div>
+
+              <div class="glass-subcard rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+                    <i data-lucide="users" class="h-4 w-4"></i>
+                  </span>
+                  <span class="font-mono text-[11px] font-medium text-sky-600">LEADERSHIP</span>
+                </div>
+                <p class="mt-3 font-display text-lg font-bold text-slate-900">CSBSA</p>
+                <p class="text-xs font-medium text-slate-500">Office Bearer</p>
+              </div>
+
+              <div class="glass-subcard rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
+                    <i data-lucide="book-open" class="h-4 w-4"></i>
+                  </span>
+                  <span class="font-mono text-[11px] font-medium text-teal-600">ACADEMIC</span>
+                </div>
+                <p class="mt-3 font-display text-lg font-bold text-slate-900">3rd Year</p>
+                <p class="text-xs font-medium text-slate-500">B.Tech CSBS</p>
+              </div>
+
+              <div class="glass-subcard rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                    <i data-lucide="badge-check" class="h-4 w-4"></i>
+                  </span>
+                  <span class="font-mono text-[11px] font-medium text-violet-600">VERIFIED</span>
+                </div>
+                <p class="mt-3 font-display text-lg font-bold text-slate-900">2+ Certs</p>
+                <p class="text-xs font-medium text-slate-500">Oracle &amp; Infosys</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Vertical Timeline of Academic & Leadership Milestones -->
+          <article class="glass-panel rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">Journey &amp; Milestones</span>
+                <h3 class="mt-1 font-display text-xl font-bold text-slate-900">Academic &amp; Leadership Timeline</h3>
+              </div>
+              <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 px-3 py-1 font-mono text-xs text-slate-600">
+                <i data-lucide="compass" class="h-3.5 w-3.5 text-teal-600"></i>
+                TCE Madurai
+              </span>
+            </div>
+
+            <ol class="relative mt-6 space-y-6 border-l-2 border-indigo-100 pl-6">
+              <!-- Milestone 1 -->
+              <li class="relative print-avoid-break">
+                <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-indigo-600 shadow"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-display text-base font-bold text-slate-900">
+                    Verified Industry Certifications (Oracle &amp; Infosys Springboard)
+                  </h4>
+                  <span class="rounded-md bg-indigo-50 px-2.5 py-0.5 font-mono text-xs font-medium text-indigo-700">Dec 2026</span>
+                </div>
+                <p class="mt-1 text-sm text-slate-600">
+                  Earned <strong>GenAI Governance Certification</strong> (Infosys Springboard) and <strong>Oracle Learning Explorer: Oracle Java</strong> (Oracle MyLearn), strengthening enterprise Java and responsible AI governance foundations.
+                </p>
+              </li>
+
+              <!-- Milestone 2 -->
+              <li class="relative print-avoid-break">
+                <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-sky-600 shadow"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-display text-base font-bold text-slate-900">
+                    Office Bearer — Computer Science &amp; Business Systems Association (CSBSA)
+                  </h4>
+                  <span class="rounded-md bg-sky-50 px-2.5 py-0.5 font-mono text-xs font-medium text-sky-700">Leadership</span>
+                </div>
+                <p class="mt-1 text-sm text-slate-600">
+                  Serving as an Office Bearer for CSBSA at TCE, organizing technical sessions, coding initiatives, and collaborative departmental events connecting software engineering with business leadership.
+                </p>
+              </li>
+
+              <!-- Milestone 3 -->
+              <li class="relative print-avoid-break">
+                <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-teal-600 shadow"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-display text-base font-bold text-slate-900">
+                    5,000+ Points Milestone on SkillRack &amp; Active HackerRank Practice
+                  </h4>
+                  <span class="rounded-md bg-teal-50 px-2.5 py-0.5 font-mono text-xs font-medium text-teal-700">DSA &amp; Coding</span>
+                </div>
+                <p class="mt-1 text-sm text-slate-600">
+                  Crossed 5,000+ coding points on SkillRack alongside active competitive and placement-focused problem solving on HackerRank using Java, Python, and C.
+                </p>
+              </li>
+
+              <!-- Milestone 4 -->
+              <li class="relative print-avoid-break">
+                <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-slate-800 shadow"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-display text-base font-bold text-slate-900">
+                    B.Tech in Computer Science and Business Systems (CSBS)
+                  </h4>
+                  <span class="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-700">2024 &ndash; 2028</span>
+                </div>
+                <p class="mt-1 text-sm text-slate-600">
+                  Currently in 3rd Year at Thiagarajar College of Engineering (TCE), Madurai &middot; Register No: <code class="font-mono text-xs text-slate-700">2403917724421033</code>.
+                </p>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <!-- =======================================================
+             TAB 2: PROJECTS
+             ======================================================= -->
+        <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" class="tab-panel hidden space-y-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">Selected Work</span>
+                <h2 class="mt-1 font-display text-2xl font-bold text-slate-900">Projects &amp; Engineering Builds</h2>
+              </div>
+
+              <!-- Category Filters: All / Web / Python / DSA -->
+              <div id="project-filters" class="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-slate-200/90 bg-slate-100/70 p-1.5" role="group" aria-label="Filter projects by category">
+                <button type="button" data-filter="all" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold transition">All</button>
+                <button type="button" data-filter="web" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold transition">Web</button>
+                <button type="button" data-filter="python" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold transition">Python</button>
+                <button type="button" data-filter="dsa" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold transition">DSA</button>
+              </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <!-- Project 01 -->
+              <article data-categories="python web" class="project-card glass-subcard flex flex-col justify-between rounded-2xl p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold text-indigo-600">01. ANALYTICS &amp; UI</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                      <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
+                    </span>
+                  </div>
+                  <h3 class="mt-3 font-display text-lg font-bold text-slate-900">
+                    Business Analytics Dashboard
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                    Interactive dashboard visualizing operational metrics, KPI trends, and executive summaries to support structured, data-backed business decisions.
+                  </p>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-1.5 pt-3 border-t border-slate-200/70">
+                  <span class="rounded-md border border-indigo-200/80 bg-indigo-50/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-indigo-700">Python</span>
+                  <span class="rounded-md border border-sky-200/80 bg-sky-50/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-700">HTML5</span>
+                  <span class="rounded-md border border-violet-200/80 bg-violet-50/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-violet-700">Bootstrap</span>
+                </div>
+              </article>
+
+              <!-- Project 02 -->
+              <article data-categories="python" class="project-card glass-subcard flex flex-col justify-between rounded-2xl p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold text-teal-600">02. DATA SCIENCE</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
+                      <i data-lucide="line-chart" class="h-4 w-4"></i>
+                    </span>
+                  </div>
+                  <h3 class="mt-3 font-display text-lg font-bold text-slate-900">
+                    Predictive Data Modeling Suite
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                    Automated dataset analysis and reporting scripts built to preprocess structured records, evaluate predictive patterns, and generate actionable model summaries.
+                  </p>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-1.5 pt-3 border-t border-slate-200/70">
+                  <span class="rounded-md border border-indigo-200/80 bg-indigo-50/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-indigo-700">Python</span>
+                  <span class="rounded-md border border-teal-200/80 bg-teal-50/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-teal-700">Predictive Modeling</span>
+                </div>
+              </article>
+
+              <!-- Project 03 -->
+              <article data-categories="dsa python web" class="project-card glass-subcard flex flex-col justify-between rounded-2xl p-5 md:col-span-2">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold text-sky-600">03. ALGORITHMS &amp; REPOSITORIES</span>
+                    <a
+                      href="https://github.com/siddjr-05"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="no-print inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600"
+                    >
+                      <i data-lucide="github" class="h-3.5 w-3.5"></i>
+                      <span>github.com/siddjr-05</span>
+                      <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+                    </a>
+                  </div>
+                  <h3 class="mt-3 font-display text-lg font-bold text-slate-900">
+                    DSA &amp; Placement Prep Repositories
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                    Curated coding solutions and web templates on
+                    <a href="https://github.com/siddjr-05" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-800">github.com/siddjr-05</a>,
+                    covering core data structures, algorithmic problem patterns, and responsive frontend starter layouts.
+                  </p>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-1.5 pt-3 border-t border-slate-200/70">
+                  <span class="rounded-md border border-amber-200/80 bg-amber-50/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-amber-800">Java</span>
+                  <span class="rounded-md border border-indigo-200/80 bg-indigo-50/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-indigo-700">Python</span>
+                  <span class="rounded-md border border-sky-200/80 bg-sky-50/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-700">Data Structures</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- =======================================================
+             TAB 3: SKILLS & CERTS
+             ======================================================= -->
+        <div id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" class="tab-panel hidden space-y-6">
+          <!-- Animated Gradient Proficiency Bars -->
+          <article class="glass-panel rounded-3xl p-6 sm:p-8">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">Core Capabilities</span>
+            <h2 class="mt-1 font-display text-2xl font-bold text-slate-900">Technical Proficiency</h2>
+
+            <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-slate-800">Java &amp; OOP</span>
+                  <span class="font-mono text-xs font-semibold text-indigo-600">90%</span>
+                </div>
+                <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-indigo-900 via-indigo-600 to-sky-500" data-width="90%" style="--target-width: 90%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-slate-800">Python &amp; Data Modeling</span>
+                  <span class="font-mono text-xs font-semibold text-sky-600">88%</span>
+                </div>
+                <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-indigo-600 via-sky-500 to-teal-500" data-width="88%" style="--target-width: 88%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-slate-800">Full-Stack Web</span>
+                  <span class="font-mono text-xs font-semibold text-teal-600">85%</span>
+                </div>
+                <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-sky-600 to-teal-500" data-width="85%" style="--target-width: 85%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-slate-800">Problem Solving &amp; DSA</span>
+                  <span class="font-mono text-xs font-semibold text-violet-600">92%</span>
+                </div>
+                <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-indigo-900 via-violet-600 to-indigo-500" data-width="92%" style="--target-width: 92%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Categorized Skill Pills -->
+            <div class="mt-8 space-y-4 border-t border-slate-200/80 pt-6">
+              <div>
+                <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">Languages &amp; Foundations</h3>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">Java</span>
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">Python</span>
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">C</span>
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">SQL</span>
+                  <span class="rounded-lg border border-indigo-200 bg-indigo-50/80 px-3 py-1.5 font-mono text-xs font-medium text-indigo-800 shadow-sm">DSA</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">Web Development</h3>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">HTML5</span>
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">CSS3</span>
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">Bootstrap 5</span>
+                  <span class="rounded-lg border border-sky-200 bg-sky-50/80 px-3 py-1.5 font-mono text-xs font-medium text-sky-800 shadow-sm">Tailwind CSS</span>
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">JavaScript</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">Analytics, Governance &amp; Platforms</h3>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  <span class="rounded-lg border border-teal-200 bg-teal-50/80 px-3 py-1.5 font-mono text-xs font-medium text-teal-800 shadow-sm">Predictive Modeling</span>
+                  <span class="rounded-lg border border-teal-200 bg-teal-50/80 px-3 py-1.5 font-mono text-xs font-medium text-teal-800 shadow-sm">Business Analytics</span>
+                  <span class="rounded-lg border border-violet-200 bg-violet-50/80 px-3 py-1.5 font-mono text-xs font-medium text-violet-800 shadow-sm">GenAI Governance</span>
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">Git &amp; GitHub</span>
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">SkillRack</span>
+                  <span class="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-800 shadow-sm">HackerRank</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Verified Certification Cards -->
+          <article class="glass-panel rounded-3xl p-6 sm:p-8">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-600">Credentials</span>
+            <h3 class="mt-1 font-display text-xl font-bold text-slate-900">Verified Certifications</h3>
+
+            <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="glass-subcard rounded-2xl p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-600 text-white shadow-sm">
+                    <i data-lucide="shield-check" class="h-5 w-5"></i>
+                  </span>
+                  <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">
+                    Dec 2026
+                  </span>
+                </div>
+                <h4 class="mt-4 font-display text-base font-bold text-slate-900">
+                  GenAI Governance Certification
+                </h4>
+                <p class="mt-1 text-sm font-medium text-slate-600">
+                  Infosys Springboard
+                </p>
+              </div>
+
+              <div class="glass-subcard rounded-2xl p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-900 to-teal-600 text-white shadow-sm">
+                    <i data-lucide="award" class="h-5 w-5"></i>
+                  </span>
+                  <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">
+                    Dec 2026
+                  </span>
+                </div>
+                <h4 class="mt-4 font-display text-base font-bold text-slate-900">
+                  Oracle Learning Explorer: Oracle Java
+                </h4>
+                <p class="mt-1 text-sm font-medium text-slate-600">
+                  Oracle MyLearn
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- =======================================================
+             TAB 4: MESSAGE ME (Direct Mail Redirect)
+             ======================================================= -->
+        <div id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" class="tab-panel hidden">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">Direct Inquiry</span>
+                <h2 class="mt-1 font-display text-2xl font-bold text-slate-900">Message Me</h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Fill out your details below to compose a pre-formatted email directly to <span class="font-mono text-xs font-semibold text-slate-800">siddharth.pp05@gmail.com</span>.
+                </p>
+              </div>
+              <a
+                id="direct-mailto-fallback"
+                href="mailto:siddharth.pp05@gmail.com"
+                class="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/80 px-3.5 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+              >
+                <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+                <span>Open Mail App Directly</span>
+              </a>
+            </div>
+
+            <form id="contact-form" class="mt-6 space-y-4">
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    Your Name
+                  </label>
+                  <input
+                    id="sender-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="e.g., Ananya Sharma"
+                    class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/90 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  />
+                </div>
+
+                <div>
+                  <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    Your Email
+                  </label>
+                  <input
+                    id="sender-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@company.com"
+                    class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/90 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="mail-subject" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  Subject
+                </label>
+                <input
+                  id="mail-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="Internship Opportunity / Project Collaboration"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/90 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
+
+              <div>
+                <label for="mail-message" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  Message
+                </label>
+                <textarea
+                  id="mail-message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Share details about the role, collaboration, or inquiry..."
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-900 via-indigo-600 to-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition hover:brightness-110 active:scale-[0.99]"
+                >
+                  <i data-lucide="send" class="h-4 w-4"></i>
+                  <span>Send via Email Client</span>
+                </button>
+
+                <p class="text-xs text-slate-500">
+                  Fallback:
+                  <a
+                    id="composed-fallback-link"
+                    href="mailto:siddharth.pp05@gmail.com"
+                    class="font-mono font-medium text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-800"
+                  >
+                    mailto:siddharth.pp05@gmail.com
+                  </a>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Initialize Lucide Icons
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // ---------------------------------------------------------
+      // Toast Notification Helper
+      // ---------------------------------------------------------
+      const toastContainer = document.getElementById('toast-container');
+
+      function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        const accentClass = type === 'info'
+          ? 'border-sky-200 text-sky-900'
+          : 'border-emerald-200 text-slate-900';
+        const iconName = type === 'info' ? 'info' : 'check-circle-2';
+        const iconColor = type === 'info' ? 'text-sky-600' : 'text-emerald-600';
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 rounded-2xl border bg-white/95 px-4 py-3 text-sm font-medium shadow-xl backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0 ${accentClass}`;
+        toast.innerHTML = `
+          <i data-lucide="${iconName}" class="h-4 w-4 shrink-0 ${iconColor}"></i>
+          <span></span>
+        `;
+        toast.querySelector('span').textContent = message;
+
+        toastContainer.appendChild(toast);
+        if (window.lucide) window.lucide.createIcons({ nodes: [toast] });
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      // ---------------------------------------------------------
+      // Workspace Tab Switching & Animated Skill Bars
+      // ---------------------------------------------------------
+      const tabButtons = document.querySelectorAll('.workspace-tab');
+      const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+      const skillBars = document.querySelectorAll('.skill-bar-fill');
+
+      function animateSkillBars(show) {
+        skillBars.forEach((bar) => {
+          const target = bar.getAttribute('data-width') || '0%';
+          if (show) {
+            bar.style.width = '0%';
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                bar.style.width = target;
+              });
+            });
+          } else {
+            bar.style.width = '0%';
+          }
+        });
+      }
+
+      function setActiveTab(tabName) {
+        tabButtons.forEach((btn) => {
+          const isActive = btn.dataset.tab === tabName;
+          btn.setAttribute('aria-selected', String(isActive));
+
+          if (isActive) {
+            btn.className = 'workspace-tab inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none bg-gradient-to-r from-indigo-900 via-indigo-600 to-teal-600 text-white shadow-md shadow-indigo-500/20';
+          } else {
+            btn.className = 'workspace-tab inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none text-slate-600 hover:bg-slate-100/80 hover:text-slate-900';
+          }
+        });
+
+        tabPanels.forEach((panel) => {
+          const isMatch = panel.id === `panel-${tabName}`;
+          panel.classList.toggle('hidden', !isMatch);
+        });
+
+        animateSkillBars(tabName === 'skills');
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+      });
+
+      // Initialize default tab
+      setActiveTab('overview');
+
+      // ---------------------------------------------------------
+      // Live Local Photo Preview (Camera Button)
+      // ---------------------------------------------------------
+      const cameraBtn = document.getElementById('camera-upload-btn');
+      const photoInput = document.getElementById('photo-file-input');
+      const profilePhoto = document.getElementById('profile-photo');
+      let currentObjectUrl = null;
+
+      cameraBtn.addEventListener('click', () => photoInput.click());
+
+      photoInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+          showToast('Please select a valid image file.', 'info');
+          return;
+        }
+
+        if (currentObjectUrl) {
+          URL.revokeObjectURL(currentObjectUrl);
+        }
+
+        currentObjectUrl = URL.createObjectURL(file);
+        profilePhoto.src = currentObjectUrl;
+        showToast('Portrait updated for live preview.');
+      });
+
+      // ---------------------------------------------------------
+      // One-Click Copy to Clipboard (Email & Phone)
+      // ---------------------------------------------------------
+      const copyButtons = document.querySelectorAll('.copy-btn');
+
+      copyButtons.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const value = btn.getAttribute('data-copy');
+          const label = btn.getAttribute('data-label') || 'Text';
+
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(value);
+            } else {
+              const tempInput = document.createElement('input');
+              tempInput.value = value;
+              document.body.appendChild(tempInput);
+              tempInput.select();
+              document.execCommand('copy');
+              tempInput.remove();
+            }
+
+            btn.innerHTML = '<i data-lucide="check" class="h-3.5 w-3.5 text-emerald-600"></i>';
+            if (window.lucide) window.lucide.createIcons({ nodes: [btn] });
+            showToast(`${label} copied: ${value}`);
+
+            setTimeout(() => {
+              btn.innerHTML = '<i data-lucide="copy" class="h-3.5 w-3.5"></i>';
+              if (window.lucide) window.lucide.createIcons({ nodes: [btn] });
+            }, 1800);
+          } catch (err) {
+            showToast(`Could not copy ${label.toLowerCase()}.`, 'info');
+          }
+        });
+      });
+
+      // ---------------------------------------------------------
+      // Projects Category Filter (All / Web / Python / DSA)
+      // ---------------------------------------------------------
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      function applyProjectFilter(selected) {
+        filterButtons.forEach((btn) => {
+          const isActive = btn.dataset.filter === selected;
+          if (isActive) {
+            btn.className = 'filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold transition bg-white text-indigo-700 shadow-sm border border-indigo-200/80';
+          } else {
+            btn.className = 'filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+          }
+        });
+
+        projectCards.forEach((card) => {
+          const categories = (card.dataset.categories || '').split(/\s+/);
+          const visible = selected === 'all' || categories.includes(selected);
+          card.classList.toggle('hidden', !visible);
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => applyProjectFilter(btn.dataset.filter));
+      });
+
+      applyProjectFilter('all');
+
+      // ---------------------------------------------------------
+      // Message Me Form (Direct Mailto Redirect + Fallback Link)
+      // ---------------------------------------------------------
+      const contactForm = document.getElementById('contact-form');
+      const senderName = document.getElementById('sender-name');
+      const senderEmail = document.getElementById('sender-email');
+      const mailSubject = document.getElementById('mail-subject');
+      const mailMessage = document.getElementById('mail-message');
+      const composedFallback = document.getElementById('composed-fallback-link');
+
+      function buildMailtoUrl() {
+        const name = senderName.value.trim();
+        const email = senderEmail.value.trim();
+        const subject = mailSubject.value.trim() || 'Portfolio Inquiry';
+        const message = mailMessage.value.trim();
+
+        const formattedBody = [
+          message,
+          '',
+          '---',
+          `From: ${name || 'Visitor'}`,
+          `Email: ${email || 'Not provided'}`,
+          'Sent via Siddharth P P Portfolio'
+        ].join('\n');
+
+        return `mailto:siddharth.pp05@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedBody)}`;
+      }
+
+      [senderName, senderEmail, mailSubject, mailMessage].forEach((input) => {
+        input.addEventListener('input', () => {
+          composedFallback.href = buildMailtoUrl();
+        });
+      });
+
+      contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const mailtoUrl = buildMailtoUrl();
+        composedFallback.href = mailtoUrl;
+
+        showToast('Opening your email client with the formatted message...');
+        window.location.href = mailtoUrl;
+      });
+    })();
+  </script>
+</body>
+</html>
